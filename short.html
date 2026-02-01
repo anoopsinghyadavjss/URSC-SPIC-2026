@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>URSC Swachhata Pakhwada 2026 Pledge Certificate</title>
+
+  <!-- jsPDF (for PDF download) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root{
+      --muted:#a9b7d0;
+      --text:#eaf0ff;
+      --border:rgba(255,255,255,0.16);
+      --danger:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+
+      /* WEBSITE BACKGROUND: bg1.jpg */
+      background:
+        linear-gradient(180deg, rgba(2,6,18,0.75), rgba(2,6,18,0.82)),
+        url("./bg1.jpg") center/cover fixed no-repeat;
+    }
+    header{
+      padding:14px 16px;
+      border-bottom:1px solid var(--border);
+      background: rgba(0,0,0,0.40);
+      backdrop-filter: blur(10px);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:16px}
+    .topbar{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 84px 1fr 84px;
+      align-items:center;
+      gap:10px;
+    }
+    .brandLogo{
+      width:68px; height:68px;
+      object-fit:contain;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.45));
+      border-radius:12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      padding:8px;
+    }
+    .titleWrap{ text-align:center; }
+    .titleWrap h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+      text-shadow: 0 10px 20px rgba(0,0,0,0.45);
+    }
+    .titleWrap p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: 420px 1fr;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background: rgba(0,0,0,0.42);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.48);
+      padding:16px;
+      backdrop-filter: blur(10px);
+    }
+    .card h2{margin:0 0 10px; font-size:16px}
+
+    label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+    input[type="text"], select{
+      width:100%; padding:12px 12px; border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,0.35);
+      color:var(--text);
+      outline:none;
+    }
+    input[type="file"]{
+      width:100%;
+      padding:10px;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      background: rgba(0,0,0,0.30);
+      color:var(--muted);
+    }
+
+    .row{display:flex; gap:10px; align-items:center}
+    .row > *{flex:1}
+
+    .pledgeBox{
+      margin-top:10px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,0.35);
+      color:var(--text);
+      font-size:14px;
+      line-height:1.55;
+      max-height:220px;
+      overflow:auto;
+      white-space:pre-wrap;
+    }
+
+    .check{
+      display:flex; gap:10px; align-items:flex-start; margin-top:12px;
+      padding:10px; border-radius:12px; border:1px solid var(--border);
+      background: rgba(255,255,255,0.07);
+    }
+    .check input{margin-top:3px}
+
+    .btnbar{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    button{
+      border:none; border-radius:12px; padding:12px 14px;
+      background: rgba(255,255,255,0.14);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:700;
+    }
+    button.primary{
+      background: linear-gradient(135deg, #22c55e, #14b8a6);
+      color:#03110a
+    }
+    button.danger{background: rgba(255,107,107,0.14); border:1px solid rgba(255,107,107,0.35)}
+    button:disabled{opacity:0.45; cursor:not-allowed}
+
+    .hint{margin-top:10px; color:var(--muted); font-size:12px}
+    .error{color:var(--danger); font-size:12px; margin-top:10px}
+
+    .previewTop{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;
+    }
+    .status{font-size:12px; color:var(--muted)}
+    canvas{
+      width:100%;
+      background:#000;
+      border-radius:16px;
+      border:1px solid var(--border);
+    }
+    .small{font-size:12px; color:var(--muted); margin-top:10px}
+
+    .footerlink{
+      margin-top:10px; font-size:12px; color:var(--muted);
+    }
+    .footerlink a{color:inherit}
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <img class="brandLogo" src="./isro-logo.png" alt="ISRO Logo" />
+    <div class="titleWrap">
+      <h1>URSC Swachhata Pakhwada -2026 Pledge → Certificate Generator</h1>
+      <p>Enter details, take pledge, generate certificate, download PNG/PDF.</p>
+    </div>
+    <img class="brandLogo" src="./ursc-logo.png" alt="URSC Logo" />
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- LEFT: Form -->
+    <section class="card">
+      <h2>Participant Details</h2>
+
+      <label for="fullName">Full Name *</label>
+      <input id="fullName" type="text" placeholder="e.g., Anoop Singh Yadav" autocomplete="name" />
+
+      <div class="row">
+        <div>
+          <label for="lang">Pledge Language</label>
+          <select id="lang">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+        </div>
+        <div>
+          <label for="dateText">Certificate Date</label>
+          <input id="dateText" type="text" />
+        </div>
+      </div>
+
+      <label for="photo">Upload Photo (JPG/PNG) *</label>
+      <input id="photo" type="file" accept="image/*" />
+
+      <label>Pledge Text</label>
+      <div id="pledgeText" class="pledgeBox"></div>
+
+      <div class="check">
+        <input id="agree" type="checkbox" />
+        <div>
+          <div style="font-weight:700">I hereby take the Swachhata Pledge.</div>
+          <div class="hint">Tick this checkbox to enable certificate generation.</div>
+        </div>
+      </div>
+
+      <div id="err" class="error"></div>
+
+      <div class="btnbar">
+        <button id="btnGenerate" class="primary" data-goatcounter-click="cert_generate" disabled>
+          Generate Certificate
+        </button>
+        <button id="btnPNG" data-goatcounter-click="cert_png_download" disabled>Download PNG</button>
+        <button id="btnPDF" data-goatcounter-click="cert_pdf_download" disabled>Download PDF</button>
+        <button id="btnReset" class="danger">Reset</button>
+      </div>
+
+      
+
+      <div class="footerlink">
+        Admin Count (GoatCounter): <a id="gcLink" href="#" target="_blank" rel="noreferrer">Set GOATCOUNTER_CODE first</a>
+      </div>
+    </section>
+
+    <!-- RIGHT: Preview -->
+    <section class="card">
+      <div class="previewTop">
+        <h2 style="margin:0">Certificate Preview</h2>
+        <div class="status" id="status">Loading assets…</div>
+      </div>
+      <canvas id="cert" width="1600" height="1131"></canvas>
+      <div class="small">
+        
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+/* =========================================================
+   GoatCounter (optional)
+   ========================================================= */
+const GOATCOUNTER_CODE = "YOUR_GOATCOUNTER_CODE"; // e.g. "ursc-swachhata"
+const goatcounterCountUrl = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+
+(function loadGoatCounter(){
+  if (!GOATCOUNTER_CODE || GOATCOUNTER_CODE === "YOUR_GOATCOUNTER_CODE") return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", goatcounterCountUrl);
+  document.body.appendChild(s);
+})();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const link = document.getElementById("gcLink");
+  if (GOATCOUNTER_CODE && GOATCOUNTER_CODE !== "YOUR_GOATCOUNTER_CODE") {
+    link.href = `https://${GOATCOUNTER_CODE}.goatcounter.com/`;
+    link.textContent = `https://${GOATCOUNTER_CODE}.goatcounter.com/`;
+  } else {
+    link.href = "https://www.goatcounter.com/";
+    link.textContent = "Set GOATCOUNTER_CODE first";
+  }
+});
+
+/* =========================================================
+   Pledge Text
+   ========================================================= */
+const PLEDGES = {
+  en:
+`Swachhata Pledge
+
+Mahatma Gandhi dreamt of an India which was not only free but also clean and developed.
+Mahatma Gandhi secured freedom for Mother India.
+Now it is our duty to serve Mother India by keeping the country neat and clean.
+I take this pledge that I will remain committed towards cleanliness and devote time for this.
+I will devote 100 hours per year, that is two hours per week, to voluntarily work for cleanliness.
+I will neither litter nor let others litter.
+I will initiate the quest for cleanliness with myself, my family, my locality, my village and my workplace.
+I believe that the countries of the world that appear clean are so because their citizens don’t indulge in littering nor do they allow it to happen.
+With this firm belief, I will propagate the message of Swachh Bharat Mission in villages and towns.
+I will encourage 100 other persons to take this pledge which I am taking today.
+I will endeavour to make them devote their 100 hours for cleanliness.
+I am confident that every step I take towards cleanliness will help in making my country clean.
+
+Jai Hind
+`,
+  hi:
+`स्वच्छता प्रतिज्ञा
+
+महात्मा गांधी का सपना ऐसा भारत था जो केवल स्वतंत्र ही नहीं, बल्कि स्वच्छ और विकसित भी हो।
+महात्मा गांधी ने हमें मातृभूमि को स्वतंत्रता दिलाई।
+अब हमारा कर्तव्य है कि हम देश को स्वच्छ और सुंदर बनाए रखकर मातृभूमि की सेवा करें।
+मैं यह प्रतिज्ञा करता/करती हूँ कि मैं स्वच्छता के प्रति सदैव प्रतिबद्ध रहूँगा/रहूँगी और इसके लिए समय समर्पित करूँगा/करूँगी।
+मैं प्रति वर्ष 100 घंटे, अर्थात प्रति सप्ताह दो घंटे, स्वेच्छा से स्वच्छता के लिए श्रमदान करूँगा/करूँगी।
+मैं स्वयं भी कचरा नहीं फैलाऊँगा/फैलाऊँगी और दूसरों को भी कचरा फैलाने से रोकूँगा/रोकूँगी।
+मैं स्वच्छता की इस मुहिम की शुरुआत स्वयं से, अपने परिवार से, अपने मोहल्ले, अपने गाँव तथा अपने कार्यस्थल से करूँगा/करूँगी।
+मेरा विश्वास है कि विश्व के वे देश स्वच्छ दिखाई देते हैं, क्योंकि वहाँ के नागरिक न तो कचरा फैलाते हैं और न ही ऐसा होने देते हैं।
+इस दृढ़ विश्वास के साथ, मैं गाँवों और शहरों में स्वच्छ भारत मिशन का संदेश फैलाऊँगा/फैलाऊँगी।
+मैं आज जो यह प्रतिज्ञा ले रहा/रही हूँ, उसके लिए 100 अन्य लोगों को भी प्रेरित करूँगा/करूँगी।
+मैं यह भी प्रयास करूँगा/करूँगी कि वे भी स्वच्छता के लिए अपने 100 घंटे समर्पित करें।
+मुझे विश्वास है कि स्वच्छता की दिशा में उठाया गया मेरा हर कदम मेरे देश को स्वच्छ बनाने में सहायक सिद्ध होगा।
+`,
+  kn:
+`ಸ್ವಚ್ಛತಾ ಪ್ರತಿಜ್ಞೆ
+
+ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರ ಕನಸು ಸ್ವತಂತ್ರವಾಗಿರುವುದರ ಜೊತೆಗೆ ಸ್ವಚ್ಛ ಮತ್ತು ಅಭಿವೃದ್ಧಿಯಾಗಿರುವ ಭಾರತವಾಗಿತ್ತು.
+ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರು ಮಾತೃಭೂಮಿಗೆ ಸ್ವಾತಂತ್ರ್ಯ ತಂದುಕೊಟ್ಟರು.
+ಈಗ ದೇಶವನ್ನು ಸ್ವಚ್ಛವಾಗಿಟ್ಟುಕೊಳ್ಳುವ ಮೂಲಕ ಮಾತೃಭೂಮಿಗೆ ಸೇವೆ ಸಲ್ಲಿಸುವುದು ನಮ್ಮ ಕರ್ತವ್ಯವಾಗಿದೆ.
+ನಾನು ಸ್ವಚ್ಛತೆಯ ಬಗ್ಗೆ ಸದಾ ಬದ್ಧನಾಗಿದ್ದು, ಅದಕ್ಕಾಗಿ ನನ್ನ ಸಮಯವನ್ನು ಸಮರ್ಪಿಸುವೆನು ಎಂದು ಈ ಮೂಲಕ ಪ್ರತಿಜ್ಞೆ ಮಾಡುತ್ತೇನೆ.
+ನಾನು ಪ್ರತಿವರ್ಷ 100 ಗಂಟೆಗಳನ್ನು, ಅಂದರೆ ಪ್ರತಿವಾರ ಎರಡು ಗಂಟೆಗಳನ್ನು, ಸ್ವಯಂಪ್ರೇರಿತವಾಗಿ ಸ್ವಚ್ಛತಾ ಕಾರ್ಯಗಳಿಗೆ ಮೀಸಲಿಡುತ್ತೇನೆ.
+ನಾನು ಕಸ ಹಾಕುವುದಿಲ್ಲ ಮತ್ತು ಇತರರೂ ಕಸ ಹಾಕದಂತೆ ತಡೆಯುತ್ತೇನೆ.
+ಸ್ವಚ್ಛತಾ ಅಭಿಯಾನವನ್ನು ನಾನು ನನ್ನಿಂದಲೇ, ನನ್ನ ಕುಟುಂಬದಿಂದ, ನನ್ನ ನಿವಾಸ ಪ್ರದೇಶದಿಂದ, ನನ್ನ ಗ್ರಾಮದಿಂದ ಮತ್ತು ನನ್ನ ಕೆಲಸದ ಸ್ಥಳದಿಂದ ಆರಂಭಿಸುತ್ತೇನೆ.
+ಸ್ವಚ್ಛವಾಗಿ ಕಾಣಿಸುವ ವಿಶ್ವದ ದೇಶಗಳು ಹಾಗಿರುವುದಕ್ಕೆ ಕಾರಣ ಅಲ್ಲಿನ ನಾಗರಿಕರು ಕಸ ಹಾಕುವುದಿಲ್ಲ ಮತ್ತು ಹಾಗಾಗಲು ಅವಕಾಶ ನೀಡುವುದಿಲ್ಲ ಎಂಬ ನಂಬಿಕೆ ನನಗಿದೆ.
+ಈ ದೃಢ ನಂಬಿಕೆಯೊಂದಿಗೆ ನಾನು ಗ್ರಾಮಗಳು ಮತ್ತು ಪಟ್ಟಣಗಳಲ್ಲಿ ಸ್ವಚ್ಛ ಭಾರತ ಅಭಿಯಾನದ ಸಂದೇಶವನ್ನು ಹರಡುತ್ತೇನೆ.
+ನಾನು ಇಂದು ತೆಗೆದುಕೊಳ್ಳುತ್ತಿರುವ ಈ ಪ್ರತಿಜ್ಞೆಯನ್ನು ಇನ್ನೂ 100 ಜನರು ತೆಗೆದುಕೊಳ್ಳುವಂತೆ ಪ್ರೇರೇಪಿಸುತ್ತೇನೆ.
+ಅವರು ಸಹ ಸ್ವಚ್ಛತೆಯಿಗಾಗಿ ತಮ್ಮ 100 ಗಂಟೆಗಳನ್ನು ಸಮರ್ಪಿಸುವಂತೆ ಪ್ರಯತ್ನಿಸುತ್ತೇನೆ.
+ಸ್ವಚ್ಛತೆಯ ದಾರಿಯಲ್ಲಿ ನಾನು ಇಡುವ ಪ್ರತಿಯೊಂದು ಹೆಜ್ಜೆಯೂ ನನ್ನ ದೇಶವನ್ನು ಸ್ವಚ್ಛವಾಗಿಸಲು ಸಹಾಯಕವಾಗುತ್ತದೆ ಎಂಬ ವಿಶ್ವಾಸ ನನಗಿದೆ.
+.`
+};
+
+/* =========================================================
+   DOM refs
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+
+const fullName = $("fullName");
+const lang = $("lang");
+const dateText = $("dateText");
+const photo = $("photo");
+const pledgeText = $("pledgeText");
+const agree = $("agree");
+const err = $("err");
+
+const btnGenerate = $("btnGenerate");
+const btnPNG = $("btnPNG");
+const btnPDF = $("btnPDF");
+const btnReset = $("btnReset");
+
+const canvas = $("cert");
+const ctx = canvas.getContext("2d");
+const status = $("status");
+
+/* =========================================================
+   Assets (logos + certificate background)
+   ========================================================= */
+const ASSETS = {
+  certBg: "./Black-and-Dark-Space-Photo-YouTube-Thumbnail-1024x57611.jpg",
+  isroLogo: "./isro-logo.png",
+  urscLogo: "./ursc-logo.png"
+};
+
+let photoImg = null;
+let certificateReady = false;
+
+let certBgImg = null;
+let isroLogoImg = null;
+let urscLogoImg = null;
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+function todayString(){
+  const d = new Date();
+  return d.toLocaleDateString(undefined, { day:"2-digit", month:"long", year:"numeric" });
+}
+
+function setPledge(){
+  pledgeText.textContent = PLEDGES[lang.value] || PLEDGES.en;
+}
+
+function validate(){
+  err.textContent = "";
+
+  const nameOK = fullName.value.trim().length >= 2;
+  const photoOK = !!photoImg;
+  const agreeOK = agree.checked;
+  const assetsOK = !!(certBgImg && isroLogoImg && urscLogoImg);
+
+  btnGenerate.disabled = !(nameOK && photoOK && agreeOK && assetsOK);
+
+  if (!assetsOK) status.textContent = "Loading assets…";
+  else if (!nameOK) status.textContent = "Enter name…";
+  else if (!photoOK) status.textContent = "Upload photo…";
+  else if (!agreeOK) status.textContent = "Tick pledge checkbox…";
+  else status.textContent = "Ready to generate.";
+
+  return nameOK && photoOK && agreeOK && assetsOK;
+}
+
+function loadImage(url){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Failed to load: " + url));
+    img.src = url;
+  });
+}
+
+function loadImageFromFile(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  const radius = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+radius, y);
+  ctx.arcTo(x+w, y, x+w, y+h, radius);
+  ctx.arcTo(x+w, y+h, x, y+h, radius);
+  ctx.arcTo(x, y+h, x, y, radius);
+  ctx.arcTo(x, y, x+w, y, radius);
+  ctx.closePath();
+}
+
+function drawCenterCropImage(ctx, img, x, y, size){
+  const iw = img.width, ih = img.height;
+  const s = Math.min(iw, ih);
+  const sx = (iw - s)/2;
+  const sy = (ih - s)/2;
+  ctx.drawImage(img, sx, sy, s, s, x, y, size, size);
+}
+
+function splitLines(ctx, text, maxWidth){
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const w of words){
+    const test = line ? (line + " " + w) : w;
+    if (ctx.measureText(test).width <= maxWidth){
+      line = test;
+    } else {
+      if (line) lines.push(line);
+      line = w;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/* =========================================================
+   Certificate Drawing
+   ========================================================= */
+function drawCertificate(){
+  // Safety
+  if (!validate()) return;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Draw certificate background image (cover crop)
+  // Cover: fill the canvas while preserving aspect ratio
+  const cw = canvas.width, ch = canvas.height;
+  const iw = certBgImg.width, ih = certBgImg.height;
+  const scale = Math.max(cw / iw, ch / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = (cw - dw) / 2;
+  const dy = (ch - dh) / 2;
+  ctx.drawImage(certBgImg, dx, dy, dw, dh);
+
+  // Dark overlay for readability
+  ctx.fillStyle = "rgba(0,0,0,0.40)";
+  ctx.fillRect(0, 0, cw, ch);
+
+  // Outer border
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 10;
+  roundRect(ctx, 30, 30, cw-60, ch-60, 28);
+  ctx.stroke();
+
+  // Inner border
+  ctx.strokeStyle = "rgba(255,255,255,0.12)";
+  ctx.lineWidth = 4;
+  roundRect(ctx, 60, 60, cw-120, ch-120, 22);
+  ctx.stroke();
+
+  // Header band (semi-transparent)
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  roundRect(ctx, 80, 80, cw-160, 170, 20);
+  ctx.fill();
+
+  // Logos on certificate (left/right)
+  const logoSize = 92;
+  ctx.drawImage(isroLogoImg, 110, 108, logoSize, logoSize);
+  ctx.drawImage(urscLogoImg, cw - 110 - logoSize, 108, logoSize, logoSize);
+
+  // Title
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.font = "bold 58px system-ui, Segoe UI, Arial";
+  ctx.fillText("URSC Swachhata Pakhwada 2026 ", cw/2, 165);
+
+  // Subtitle
+  ctx.fillStyle = "rgba(255,255,255,0.86)";
+  ctx.font = "24px system-ui, Segoe UI, Arial";
+  ctx.fillText("This certifies that the participant has taken the pledge for cleanliness.", cw/2, 214);
+
+  // Photo frame
+  const pSize = 240, px = 140, py = 315;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.45)";
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  roundRect(ctx, px-12, py-12, pSize+24, pSize+24, 22);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  roundRect(ctx, px, py, pSize, pSize, 18);
+  ctx.clip();
+  drawCenterCropImage(ctx, photoImg, px, py, pSize);
+  ctx.restore();
+
+  // Name + date
+  const name = fullName.value.trim();
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "left";
+  ctx.font = "bold 54px system-ui, Segoe UI, Arial";
+  ctx.fillText(name, 440, 410);
+
+  ctx.fillStyle = "rgba(255,255,255,0.86)";
+  ctx.font = "26px system-ui, Segoe UI, Arial";
+  ctx.fillText("has taken the Swachhata Pledge on", 440, 455);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 32px system-ui, Segoe UI, Arial";
+  ctx.fillText(dateText.value.trim() || todayString(), 440, 500);
+
+  // Pledge box
+  const pledge = pledgeText.textContent.trim();
+  const boxX = 140, boxY = 610, boxW = cw - 280, boxH = 330;
+
+  ctx.fillStyle = "rgba(0,0,0,0.40)";
+  roundRect(ctx, boxX, boxY, boxW, boxH, 18);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.textAlign = "left";
+  ctx.font = "28px system-ui, Segoe UI, Arial";
+
+  const padding = 28;
+  const maxW = boxW - padding*2;
+  let textY = boxY + padding + 28;
+
+  const lines = pledge.split("\n").flatMap(par => {
+    const t = par.trim();
+    if (!t) return [""];
+    return splitLines(ctx, t, maxW);
+  });
+
+  for (const line of lines){
+    if (line === ""){
+      textY += 18;
+      continue;
+    }
+    ctx.fillText(line, boxX + padding, textY);
+    textY += 36;
+    if (textY > boxY + boxH - 40) break;
+  }
+
+  // Footer signature placeholders
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(255,255,255,0.88)";
+  ctx.font = "22px system-ui, Segoe UI, Arial";
+  ctx.fillText("-----------", 420, 1040);
+
+  // Signature label + signatory name
+  ctx.fillText("Issued by", cw - 420, 1020);
+  ctx.font = "bold 20px system-ui, Segoe UI, Arial";
+ ctx.fillText("Sd/-", cw - 420, 1046);
+  ctx.fillText(" A.S. Bheemarajjapa", cw - 420, 1046);
+  ctx.font = "18px system-ui, Segoe UI, Arial";
+  ctx.fillText("(Chairman-SPIC/GD C&MG)", cw - 420, 1070);
+
+  // Signature lines
+  ctx.strokeStyle = "rgba(255,255,255,0.40)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(300, 1000); ctx.lineTo(540, 1000);
+  ctx.moveTo(cw-540, 990); ctx.lineTo(cw-300, 990);
+  ctx.stroke();
+
+  // Certificate ID
+  const certId = "URSC-SW-" + new Date().getFullYear() + "-" + Math.random().toString(16).slice(2, 8).toUpperCase();
+  ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.font = "18px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+  ctx.fillText(certId, 90, ch - 70);
+
+  certificateReady = true;
+  btnPNG.disabled = false;
+  btnPDF.disabled = false;
+  status.textContent = "Certificate generated.";
+}
+
+/* =========================================================
+   Download functions
+   ========================================================= */
+function downloadPNG(){
+  const a = document.createElement("a");
+  const safeName = fullName.value.trim().replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g,"");
+  a.download = `Swachhata_Certificate_${safeName || "Participant"}.png`;
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+}
+
+function downloadPDF(){
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
+
+  const pageW = pdf.internal.pageSize.getWidth();
+  const pageH = pdf.internal.pageSize.getHeight();
+
+  const imgData = canvas.toDataURL("image/png");
+  const margin = 24;
+  const targetW = pageW - margin*2;
+  const targetH = pageH - margin*2;
+
+  const cW = canvas.width, cH = canvas.height;
+  const ratio = Math.min(targetW / cW, targetH / cH);
+  const w = cW * ratio;
+  const h = cH * ratio;
+  const x = (pageW - w)/2;
+  const y = (pageH - h)/2;
+
+  pdf.addImage(imgData, "PNG", x, y, w, h);
+
+  const safeName = fullName.value.trim().replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g,"");
+  pdf.save(`Swachhata_Certificate_${safeName || "Participant"}.pdf`);
+}
+
+/* =========================================================
+   Reset
+   ========================================================= */
+function resetAll(){
+  fullName.value = "";
+  photo.value = "";
+  photoImg = null;
+  agree.checked = false;
+  certificateReady = false;
+  btnGenerate.disabled = true;
+  btnPNG.disabled = true;
+  btnPDF.disabled = true;
+  err.textContent = "";
+
+  setPledge();
+  status.textContent = "Waiting for input…";
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "rgba(255,255,255,0.85)";
+  ctx.font = "28px system-ui, Segoe UI, Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("Certificate preview will appear here.", canvas.width/2, canvas.height/2);
+
+  validate();
+}
+
+/* =========================================================
+   Wire events (THIS is what was broken earlier)
+   ========================================================= */
+lang.addEventListener("change", () => { setPledge(); validate(); });
+fullName.addEventListener("input", validate);
+agree.addEventListener("change", validate);
+
+photo.addEventListener("change", async () => {
+  err.textContent = "";
+  certificateReady = false;
+  btnPNG.disabled = true;
+  btnPDF.disabled = true;
+
+  const file = photo.files && photo.files[0];
+  if (!file) { photoImg = null; validate(); return; }
+
+  if (!file.type.startsWith("image/")){
+    err.textContent = "Please upload a valid image file.";
+    photo.value = "";
+    photoImg = null;
+    validate();
+    return;
+  }
+
+  try{
+    photoImg = await loadImageFromFile(file);
+  }catch(e){
+    err.textContent = "Could not read the image. Try another file.";
+    photoImg = null;
+  }
+  validate();
+});
+
+btnGenerate.addEventListener("click", () => {
+  if (!validate()){
+    err.textContent = "Please enter name, upload photo, tick checkbox, and ensure assets are loaded.";
+    return;
+  }
+  drawCertificate();
+});
+
+btnPNG.addEventListener("click", () => {
+  if (!certificateReady) return;
+  downloadPNG();
+});
+
+btnPDF.addEventListener("click", () => {
+  if (!certificateReady) return;
+  downloadPDF();
+});
+
+btnReset.addEventListener("click", resetAll);
+
+/* =========================================================
+   Init
+   ========================================================= */
+(async function init(){
+  dateText.value = todayString();
+  setPledge();
+
+  // Load assets
+  try{
+    [certBgImg, isroLogoImg, urscLogoImg] = await Promise.all([
+      loadImage(ASSETS.certBg),
+      loadImage(ASSETS.isroLogo),
+      loadImage(ASSETS.urscLogo)
+    ]);
+    status.textContent = "Assets loaded. Waiting for input…";
+  } catch(e){
+    status.textContent = "Asset load failed. Check file names.";
+    err.textContent = "Could not load one or more images. Ensure all files are in same folder and names match exactly.";
+  }
+
+  resetAll();
+})();
+</script>
+
+</body>
+</html>
